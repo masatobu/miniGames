@@ -46,7 +46,7 @@ class TestHookHtml(unittest.TestCase):
 
     def test_pyxel_js_loaded_before_launch(self):
         """FR5.3 pyxel.js の読み込みが launchPyxel の行より前にある。"""
-        script = "kitao.dev/pyxel/3.0.4/pyxel.js"
+        script = "kitao.dev/pyxel/3.0.8/pyxel.js"
         self.assertIn(script, self.html)
         self.assertLess(self.html.index(script), self.html.index(LAUNCH))
 
