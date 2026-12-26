@@ -30,7 +30,7 @@ jobs:
           changed_files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} -- apps/)
           
           # Extract unique directories under apps/
-          changed_dirs=$(echo "$changed_files" | grep '^apps/' | cut -d'/' -f2 | sort | uniq)
+          changed_dirs=$(echo "$changed_files" | grep '^apps/' | cut -d'/' -f2 | sort | uniq | tr '\n' ' ')
           
           # Output as space-separated list
           echo "changed_dirs=$changed_dirs" >> $GITHUB_OUTPUT
